@@ -1,0 +1,37 @@
+SYNTHETIC SALES ANALYSIS - DATASET GUIDE
+
+Source: Generated from scratch for Ali Hamza, December 2026.
+Entirely synthetic; not real customer information or evidence about markets.
+No external dataset was copied. Label the data synthetic when sharing.
+
+IMPORT
+Open Sales_Practice_MySQL.sql in MySQL Workbench on an active server connection.
+Run the whole script once. It creates ali_sales_practice and four linked tables.
+No DROP or DELETE statements are included. Do not rerun into an existing project database.
+If the name already exists, stop and use a fresh database name in the script.
+
+TABLES AND ROW COUNTS
+customers: 80 fictional customer IDs and labels, with city.
+products: 20 products, categories and catalog price in PKR.
+orders: 300 order headers dated January-December 2025.
+order_items: 750 product lines; an order can have multiple lines.
+
+RELATIONSHIPS
+customers.customer_id -> orders.customer_id
+orders.order_id -> order_items.order_id
+products.product_id -> order_items.product_id
+
+BUSINESS DEFINITIONS
+All monetary amounts are in Pakistani rupees (PKR).
+Completed orders count toward sales. Cancelled and Pending orders do not.
+Sales amount = quantity * order_items.unit_price_pkr for Completed orders.
+unit_price_pkr is the actual selling price after any price reduction.
+catalog_price_pkr is a reference price; do not use it to reconstruct historical sales.
+No shipping, taxes, refunds, profit/cost data or additional discounts are modeled.
+Average order value = completed sales / number of distinct Completed orders.
+Count orders at order level: counting joined item rows would overcount orders.
+Some customers and products deliberately have no orders, for LEFT JOIN practice.
+Do not assume the synthetic patterns describe real buying behaviour.
+
+FIRST TASK
+Import and confirm that all four tables appear. Analysis queries come next.
